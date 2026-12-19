@@ -1,0 +1,15 @@
+{
+  "name": "AI对话",
+  "appid": "8001991020304051",
+  "version": "1.0.0",
+  "description": "AI chat miniapp for DictPen OS",
+  "icon": "app_icon.png",
+  "quickjs": { "version": "20200705", "bigNum": false },
+  "single-js-bundle": false,
+  "scripts": {
+    "build:prod": "aiot-cli -c -q -p",
+    "build:dev": "aiot-cli"
+  },
+  "keywords": ["iot", "miniapp"],
+  "dependencies": {}
+}
