@@ -1,43 +1,31 @@
 <template>
   <div class="container">
-    <text class="title">MODULES</text>
+    <text class="title">NATIVE MODS</text>
     <text class="out">{{ result }}</text>
   </div>
 </template>
 <script>
-function chunkLog(tag, s) {
-  let i = 0
-  while (i < s.length) {
-    console.warn(tag + '[' + i + '] ' + s.slice(i, i + 90))
-    i += 90
-  }
-}
 export default {
   name: 'index',
   data() { return { result: 'init' } },
   created() {
-    try {
-      const f = $falcon
-      chunkLog('[MOD] falcon=', Object.keys(f).sort().join(','))
-      let m = f._modules
-      chunkLog('[MOD] _modules=', m ? Object.keys(m).sort().join(',') : String(m))
-      chunkLog('[MOD] loadModule=', String(f.loadModule))
-      const names = ['logManager', 'buttonEventManager', 'brightness', 'gsensor', 'ocr', 'Ocr', 'scan', 'camera', 'cameraManager', 'device', 'system', 'input', 'keyboard', 'record', 'speech', 'tts', 'wifi', 'soundPlayer', 'event', 'events', 'util']
-      for (let i = 0; i < names.length; i++) {
-        try {
-          const r = f.loadModule(names[i])
-          let ks = ''
-          if (r && typeof r === 'object') ks = Object.keys(r).join(',')
-          console.warn('[MOD] loadModule(' + names[i] + ') => ' + typeof r + ' ' + ks)
-        } catch (e) {
-          console.warn('[MOD] loadModule(' + names[i] + ') ERR ' + e)
+    const f = $falcon
+    const names = ['buttonEvent', 'brightness', 'gsensor', 'soundPlayer', 'volume', 'wifi', 'battery', 'systemInfo', 'bluetooth', 'ota', 'resource', 'strUtils', 'pin', 'headset', 'logManager', 'record', 'capt', 'ocr']
+    console.warn('[NM] typeof __loadModuleDefault=' + String(f.__loadModuleDefault))
+    for (let i = 0; i < names.length; i++) {
+      const n = names[i]
+      try {
+        const m = f.__loadModuleDefault(n)
+        let ks = ''
+        if (m && (typeof m === 'object' || typeof m === 'function')) {
+          ks = Object.keys(m).join(',')
         }
+        console.warn('[NM] ' + n + ' => ' + typeof m + ' :: ' + ks)
+      } catch (e) {
+        console.warn('[NM] ' + n + ' ERR ' + e)
       }
-      this.result = 'done'
-    } catch (e) {
-      this.result = 'EX ' + e
-      console.warn('[MOD] EX ' + e)
     }
+    this.result = 'done'
   }
 }
 </script>
