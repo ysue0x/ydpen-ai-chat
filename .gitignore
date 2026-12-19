@@ -1,2 +1,5 @@
 node_modules/
 *.log
+
+api.json
+chat-*.json
