@@ -1,6 +1,6 @@
 <template>
   <div class="container">
-    <text class="title">JSAPI FULL</text>
+    <text class="title">MODULES</text>
     <text class="out">{{ result }}</text>
   </div>
 </template>
@@ -17,24 +17,26 @@ export default {
   data() { return { result: 'init' } },
   created() {
     try {
-      const j = $falcon.jsapi
-      const keys = Object.keys(j).sort()
-      chunkLog('[JSAPI]', keys.join(','))
-      for (let i = 0; i < keys.length; i++) {
-        const k = keys[i]
+      const f = $falcon
+      chunkLog('[MOD] falcon=', Object.keys(f).sort().join(','))
+      let m = f._modules
+      chunkLog('[MOD] _modules=', m ? Object.keys(m).sort().join(',') : String(m))
+      chunkLog('[MOD] loadModule=', String(f.loadModule))
+      const names = ['logManager', 'buttonEventManager', 'brightness', 'gsensor', 'ocr', 'Ocr', 'scan', 'camera', 'cameraManager', 'device', 'system', 'input', 'keyboard', 'record', 'speech', 'tts', 'wifi', 'soundPlayer', 'event', 'events', 'util']
+      for (let i = 0; i < names.length; i++) {
         try {
-          const v = j[k]
-          let sub = ''
-          if (v && typeof v === 'object') sub = Object.keys(v).join(',')
-          console.warn('[JSAPI] ' + k + ' type=' + typeof v + ' sub=' + sub)
+          const r = f.loadModule(names[i])
+          let ks = ''
+          if (r && typeof r === 'object') ks = Object.keys(r).join(',')
+          console.warn('[MOD] loadModule(' + names[i] + ') => ' + typeof r + ' ' + ks)
         } catch (e) {
-          console.warn('[JSAPI] ' + k + ' err ' + e)
+          console.warn('[MOD] loadModule(' + names[i] + ') ERR ' + e)
         }
       }
-      this.result = 'count=' + keys.length
+      this.result = 'done'
     } catch (e) {
       this.result = 'EX ' + e
-      console.warn('[JSAPI] EX ' + e)
+      console.warn('[MOD] EX ' + e)
     }
   }
 }
