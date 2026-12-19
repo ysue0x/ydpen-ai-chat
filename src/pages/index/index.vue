@@ -1,6 +1,6 @@
 <template>
   <div class="container">
-    <text class="title">HTTP PROBE 2</text>
+    <text class="title">HTTP PROBE 3</text>
     <text class="out">{{ result }}</text>
     <text class="btn" @click="run">run</text>
   </div>
@@ -13,21 +13,21 @@ export default {
   methods: {
     run() {
       const self = this
+      const h = $falcon.jsapi.http
+      console.warn('[P3] start')
       try {
-        const j = $falcon.jsapi
-        const h = j.http
-        const lines = []
-        lines.push('typeof h=' + (typeof h))
-        lines.push('keys(h)=' + Object.keys(h || {}).join(','))
-        lines.push('typeof h.request=' + (typeof (h && h.request)))
-        lines.push('arity=' + (h && h.request ? h.request.length : -1))
-        lines.push('typeof j["http.request"]=' + typeof j['http.request'])
-        lines.push('keys(j)=' + Object.keys(j).join(','))
-        self.result = lines.join(' | ')
-        for (let i = 0; i < lines.length; i++) console.warn('[P2] ' + lines[i])
+        const r = h.request({
+          url: 'https://api.github.com/zen',
+          method: 'GET',
+          header: { 'User-Agent': 'ydpen' }
+        }, function (res) {
+          console.warn('[P3] cb: ' + JSON.stringify(res).slice(0, 500))
+          self.result = 'CB: ' + JSON.stringify(res).slice(0, 400)
+        })
+        console.warn('[P3] returned: ' + JSON.stringify(r))
       } catch (e) {
         self.result = 'EX ' + e
-        console.warn('[P2] EX ' + e)
+        console.warn('[P3] EX ' + e)
       }
     }
   }
